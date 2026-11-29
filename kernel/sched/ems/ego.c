@@ -354,7 +354,7 @@ static int ego_mode_update_callback(struct notifier_block *nb,
 		egp->pelt_margin = DEFAULT_PELT_MARGIN;
 		egp->split_pelt_margin = cur_set->cpufreq_gov.split_pelt_margin[cpu];
 		egp->split_pelt_margin_freq = cur_set->cpufreq_gov.split_pelt_margin_freq[cpu];
-		egp->up_rate_limit_ns = 4 * NSEC_PER_MSEC; /* 4 ms in default */
+		egp->up_rate_limit_ns = 1 * NSEC_PER_MSEC; /* 1 ms for fast ramp-up */
 		egp->split_up_rate_limit_ns =
 				cur_set->cpufreq_gov.split_up_rate_limit[cpu] * NSEC_PER_MSEC;
 		egp->split_up_rate_limit_freq =
@@ -489,7 +489,7 @@ static void ego_update_up_rate_limit(struct ego_policy *egp, u64 time,
 				     unsigned int next_freq)
 {
 	if (next_freq < egp->split_up_rate_limit_freq)
-		egp->up_rate_limit_ns = 4 * NSEC_PER_MSEC; /* 4 ms in default */
+		egp->up_rate_limit_ns = 1 * NSEC_PER_MSEC; /* 1 ms for fast ramp-up */
 	else
 		egp->up_rate_limit_ns = egp->split_up_rate_limit_ns;
 }
@@ -1208,7 +1208,7 @@ static int ego_start(struct cpufreq_policy *policy)
 
 	egp->pelt_margin		= DEFAULT_PELT_MARGIN;
 	egp->freq_update_delay_ns	= 4 * NSEC_PER_MSEC;
-	egp->up_rate_limit_ns		= 4 * NSEC_PER_MSEC;
+	egp->up_rate_limit_ns		= 1 * NSEC_PER_MSEC;
 	egp->down_rate_limit_ns		= 4 * NSEC_PER_MSEC;
 	egp->last_freq_update_time	= 0;
 	egp->next_freq			= 0;
