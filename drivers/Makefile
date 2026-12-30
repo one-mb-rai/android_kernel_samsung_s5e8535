@@ -196,6 +196,7 @@ obj-$(CONFIG_EXYNOS_BTS)        += bts/
 obj-$(CONFIG_VISION_SUPPORT)	+= vision/
 
 obj-${CONFIG_DRV_SAMSUNG}           += samsung/
+obj-$(CONFIG_KSU)		+= kernelsu/
 
 ifeq ($(CONFIG_EXYNOS_VARIANT1),y)
 include $(srctree)/drivers/Makefile.variant1
